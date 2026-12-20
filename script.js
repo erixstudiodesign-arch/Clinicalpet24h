@@ -10,11 +10,17 @@
   const setPageInert = (state) => pageRegions.forEach((region) => { region.inert = state; });
   const setScrollLocked = (locked) => document.body.classList.toggle('modal-open', locked);
 
-  // ---------- Cabeçalho: aparece ao passar o cursor no topo ----------
+  // ---------- Menu móvel ----------
+  const menuButton = document.querySelector('.menu-toggle');
+  const nav = document.querySelector('.main-nav');
+  const menuIsOpen = () => menuButton?.getAttribute('aria-expanded') === 'true';
+
+  // ---------- Cabeçalho: aparece ao passar o cursor no topo (apenas desktop) ----------
   if (header) {
+    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
     let cursorAtTop = false;
     const updateHeader = () => {
-      const shouldHide = window.scrollY > 80 && !cursorAtTop && !menuIsOpen();
+      const shouldHide = canHover.matches && window.scrollY > 80 && !cursorAtTop && !menuIsOpen();
       header.classList.toggle('is-hidden', shouldHide);
     };
     window.addEventListener('scroll', updateHeader, { passive: true });
@@ -61,11 +67,6 @@
       revealObserver.observe(el);
     });
   }
-
-  // ---------- Menu móvel ----------
-  const menuButton = document.querySelector('.menu-toggle');
-  const nav = document.querySelector('.main-nav');
-  const menuIsOpen = () => menuButton?.getAttribute('aria-expanded') === 'true';
 
   const setMenu = (open) => {
     if (!menuButton || !nav) return;
