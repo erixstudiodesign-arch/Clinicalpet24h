@@ -78,7 +78,10 @@
     nav.classList.toggle('open', open);
   };
 
-  menuButton?.addEventListener('click', () => setMenu(!menuIsOpen()));
+  menuButton?.addEventListener('click', (event) => {
+    event.stopPropagation();
+    setMenu(!menuIsOpen());
+  });
   nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
   document.addEventListener('click', (event) => {
     if (!menuIsOpen() || header?.contains(event.target)) return;
