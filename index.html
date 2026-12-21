@@ -103,25 +103,6 @@
       <img class="hero-dog" src="assets/opt/hero-dog.webp" width="900" height="1344" alt="Cão feliz recebido no Clinical Pet 24h" fetchpriority="high" decoding="async" />
     </section>
 
-    <section class="clinic-cards" id="hospital" aria-label="Endereço e atendimento do hospital">
-      <div class="store-photo store-left">
-        <iframe src="https://maps.google.com/maps?q=R.+Jos%C3%A9+Anselmo+de+Lira%2C+262+-+Maur%C3%ADcio+de+Nassau%2C+Caruaru+-+PE%2C+55012-540&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed" title="Mapa do Clinical Pet 24h em Caruaru" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-      </div>
-      <article class="info-card clinic-info">
-        <div class="card-heading"><span class="card-icon red-icon"><svg aria-hidden="true"><use href="#i-map"/></svg></span><div><b>Hospital</b><strong>Veterinário<br /><em>Clinical Pet 24h</em></strong></div></div>
-        <p>R. José Anselmo de Lira, 262<br />Maurício de Nassau, Caruaru – PE</p>
-        <a class="contact-line" href="tel:+558131377107"><svg aria-hidden="true"><use href="#i-phone"/></svg> (81) 3137-7107</a>
-        <a class="pill-button blue small" href="https://www.google.com/maps/search/?api=1&amp;query=R.+Jos%C3%A9+Anselmo+de+Lira%2C+262+-+Maur%C3%ADcio+de+Nassau%2C+Caruaru+-+PE%2C+55012-540" target="_blank" rel="noopener noreferrer">Ver no mapa <svg aria-hidden="true"><use href="#i-map"/></svg><span class="sr-only"> (abre em nova aba)</span></a>
-      </article>
-      <article class="info-card hours-info">
-        <div class="card-heading"><span class="card-icon blue-icon"><svg aria-hidden="true"><use href="#i-calendar"/></svg></span><div><b>Atendimento</b><strong>24 horas</strong></div></div>
-        <p>Aberto 24 horas,<br />todos os dias.</p>
-        <a class="contact-line" href="https://wa.me/5581998484715" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg> (81) 99848-4715<span class="sr-only"> (abre em nova aba)</span></a>
-        <button class="pill-button red small" type="button" data-appointment>Agendar consulta <svg aria-hidden="true"><use href="#i-paw"/></svg></button>
-      </article>
-      <div class="store-photo store-right"><img src="assets/opt/clinic-night.webp" width="900" height="507" loading="lazy" decoding="async" alt="Fachada do Clinical Pet 24h à noite" /></div>
-    </section>
-
     <section class="team-section" id="equipe" aria-labelledby="team-title">
       <div class="section-title"><h2 id="team-title">Nossa equipe</h2><span aria-hidden="true"></span></div>
       <div class="team-grid">
@@ -173,8 +154,26 @@
       </div>
     </section>
 
+    <section class="hospital-info-section" id="hospital" aria-labelledby="hospital-info-title">
+      <div class="section-title"><h2 id="hospital-info-title">O hospital</h2><span aria-hidden="true"></span></div>
+      <div class="hospital-media">
+        <div class="store-photo store-right"><img src="assets/opt/night.jpg" width="1790" height="2240" loading="lazy" decoding="async" alt="Fachada do Clinical Pet 24h" /></div>
+        <div class="store-photo store-left">
+          <iframe src="https://maps.google.com/maps?q=R.+Jos%C3%A9+Anselmo+de+Lira%2C+262+-+Maur%C3%ADcio+de+Nassau%2C+Caruaru+-+PE%2C+55012-540&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed" title="Mapa do Clinical Pet 24h em Caruaru" width="100%" height="100%" loading="eager" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+        <div class="clinic-cards" aria-label="Endereço do hospital">
+        <article class="info-card clinic-info">
+          <div class="card-heading"><span class="card-icon red-icon"><svg aria-hidden="true"><use href="#i-map"/></svg></span><div><b>Hospital</b><strong>Veterinário<br /><em>Clinical Pet 24h</em></strong></div></div>
+          <p>R. José Anselmo de Lira, 262<br />Maurício de Nassau, Caruaru – PE</p>
+          <a class="contact-line" href="tel:+558131377107"><svg aria-hidden="true"><use href="#i-phone"/></svg> (81) 3137-7107</a>
+          <a class="contact-line" href="https://wa.me/5581998484715" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg> (81) 99848-4715<span class="sr-only"> (abre em nova aba)</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="gallery-section" id="galeria" aria-labelledby="gallery-title">
-      <div class="section-title"><h2 id="gallery-title">Nosso hospital em imagens</h2><span aria-hidden="true"></span></div>
+      <div class="section-title"><h2 id="gallery-title">Galeria</h2><span aria-hidden="true"></span></div>
       <div class="gallery-grid">
         <button class="gallery-thumb" type="button" data-index="0"><img src="assets/opt/hospital-01.webp" width="900" height="900" loading="lazy" decoding="async" alt="Estrutura do hospital Clinical Pet 24h" /></button>
         <button class="gallery-thumb" type="button" data-index="1"><img src="assets/opt/hospital-02.webp" width="900" height="900" loading="lazy" decoding="async" alt="Ambiente de atendimento do Clinical Pet 24h" /></button>
@@ -234,12 +233,12 @@
   </footer>
   <div class="lightbox" role="dialog" aria-modal="true" aria-label="Galeria de fotos" aria-hidden="true">
     <button class="lightbox-close" type="button" aria-label="Fechar galeria"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
-    <button class="lightbox-prev" type="button" aria-label="Foto anterior">‹</button>
     <figure class="lightbox-figure">
+      <button class="lightbox-prev" type="button" aria-label="Foto anterior">‹</button>
       <img alt="" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" />
       <figcaption class="lightbox-caption" aria-live="polite"></figcaption>
+      <button class="lightbox-next" type="button" aria-label="Próxima foto">›</button>
     </figure>
-    <button class="lightbox-next" type="button" aria-label="Próxima foto">›</button>
   </div>
 
   <div class="appointment-modal" role="dialog" aria-modal="true" aria-labelledby="appointment-title" aria-describedby="appointment-desc" aria-hidden="true">

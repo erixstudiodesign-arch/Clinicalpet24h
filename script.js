@@ -40,6 +40,16 @@
     });
   }
 
+  // ---------- WhatsApp flutuante: some enquanto o hero está visível (não cobre o animal) ----------
+  const heroSection = document.querySelector('.hero');
+  const whatsappFloat = document.querySelector('.whatsapp-float');
+  if (heroSection && whatsappFloat && 'IntersectionObserver' in window) {
+    const heroObserver = new IntersectionObserver(([entry]) => {
+      whatsappFloat.classList.toggle('hero-visible', entry.isIntersecting);
+    }, { threshold: 0.12 });
+    heroObserver.observe(heroSection);
+  }
+
   // ---------- Mapa e imagem da clínica: modo dia / noite conforme horário ----------
   const hour = new Date().getHours();
   const isNight = hour < 6 || hour >= 18;
@@ -50,8 +60,8 @@
   const clinicPhoto = document.querySelector('.store-right img');
   if (clinicPhoto) {
     clinicPhoto.src = isNight
-      ? 'assets/opt/clinic-night.webp'
-      : 'assets/opt/clinic-day.webp';
+      ? 'assets/opt/night.jpg'
+      : 'assets/opt/day.jpg';
   }
 
   // ---------- Animação suave ao rolar a página ----------
