@@ -5,7 +5,7 @@
   const header = document.querySelector('.site-header');
   const main = document.querySelector('main');
   const footer = document.querySelector('.site-footer');
-  const pageRegions = [document.querySelector('.skip-link'), header, main, footer].filter(Boolean);
+  const pageRegions = [document.querySelector('.skip-link'), header, main, footer, document.querySelector('.whatsapp-float')].filter(Boolean);
 
   const setPageInert = (state) => pageRegions.forEach((region) => { region.inert = state; });
   const setScrollLocked = (locked) => document.body.classList.toggle('modal-open', locked);
@@ -20,10 +20,13 @@
     const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
     let cursorAtTop = false;
     const updateHeader = () => {
-      const shouldHide = canHover.matches && window.scrollY > 80 && !cursorAtTop && !menuIsOpen();
+      const hasFocus = header.contains(document.activeElement);
+      const shouldHide = canHover.matches && window.scrollY > 80 && !cursorAtTop && !menuIsOpen() && !hasFocus;
       header.classList.toggle('is-hidden', shouldHide);
     };
     window.addEventListener('scroll', updateHeader, { passive: true });
+    header.addEventListener('focusin', updateHeader);
+    header.addEventListener('focusout', () => window.requestAnimationFrame(updateHeader));
     document.addEventListener('mousemove', (e) => {
       const atTop = e.clientY <= 80;
       if (atTop !== cursorAtTop) {
